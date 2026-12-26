@@ -33,6 +33,10 @@ Since Perfex CRM only exclude CSRF protection for URL routes that started with `
 
 Alternatively, you may copy the file from `modules/chip/controllers/Chip.php` to `controllers/gateways/Chip.php`.
 
+### Updating from an earlier version
+
+If `/controllers/gateways/Chip.php` already exists, the module refreshes that copy from `modules/chip/controllers/Chip.php` when the new version is loaded (and migration 103 performs the same copy on upgrade). On read-only or ephemeral installations where the module cannot write that file, copy `modules/chip/controllers/Chip.php` to `controllers/gateways/Chip.php` manually after every update; otherwise webhooks keep running the old controller code.
+
 ## Common installation issues
 
 After installation of the module where the module is not listed, check `modules/` directory. Make sure the directory name is set `chip` instead of `CHIP-for-Perfex-CRM-main`.
